@@ -1,94 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Pet_AnimalHospitalCare_System</title>
-    <link rel="stylesheet" href="../static/css/styles.css">
-    <style>
-        .brand {
-            font-weight: bold;
-            font-size: 1.5em;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .icon {
-            height: 100px;
-            border-radius: 50%;
-        }
-        footer {
-            background-color: #333;
-            color: white;
-            padding: 10px 0;
-            text-align: center;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="container">
-            <img class="icon" src="../static/images/icon.png" alt="Pet_AnimalHospitalCare_System Logo">
-            <h1 class="brand" ><span style="color: aliceblue;">Pet_Animal</span>HospitalCare_System</h1>
-            <nav>
-                <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/register">Register</a></li>
-                    <li><a href="/login">Login</a></li>
-                </ul>
-            </nav>
+{% extends "base.html" %}
+
+{% block title %}Login - Pet_AnimalHospitalCare_System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="glass-card glass-form-container text-center">
+        <h2 class="mb-4">Login to Your Account</h2>
+        <form id="loginForm">
+            <div class="mb-3 text-start">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="mb-4 text-start">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="glass-btn w-100 fs-5">Login <i class="bi bi-box-arrow-in-right ms-2"></i></button>
+        </form>
+        
+        <div class="mt-4 pt-3 border-top border-secondary">
+            <p><a href="/forget_password" class="text-info text-decoration-none">Forgot your password?</a></p>
+            <p class="text-muted">Don't have an account? <a href="/register" class="text-info text-decoration-none">Register here</a></p>
         </div>
-    </header>
-    <main>
-        <div class="container">
-            <h2>Login</h2>
-            <form id="loginForm">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-                <button type="submit">Login</button>
-            </form>
-            <section class="forgot-password">
-                <p><a href="/forget_password">Forgot your password?</a></p>
-            </section>
-        </div>
-    </main>
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Pet_AnimalHospitalCare_System | <a href="/contact">Contact Us</a></p>
-        </div>
-    </footer>
+    </div>
+</div>
+{% endblock %}
 
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', async function (event) {
-            event.preventDefault(); // Prevent default form submission
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+{% block scripts %}
+{{ super() }}
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function (event) {
+        event.preventDefault(); // Prevent default form submission
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
 
-            try {
-                const response = await fetch('/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ email: email, password: password })
-                });
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email: email, password: password })
+            });
 
-                const result = await response.json();
+            const result = await response.json();
 
-                if (result.success) {
-                    alert('Login successful!');
-                    window.location.href = '/'; // Redirect to home
-                } else {
-                    alert('Login failed: ' + result.message);
-                }
-            } catch (error) {
-                console.error('Error:', error);
+            if (result.success) {
+                alert('Login successful!');
+                window.location.href = '/'; // Redirect to home
+            } else {
+                alert('Login failed: ' + result.message);
             }
-        });
-    </script>
-</body>
-</html>
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    });
+</script>
+{% endblock %}

@@ -12,6 +12,18 @@ Welcome to the **Pet_AnimalHospitalCare_System**! This is a comprehensive web ap
 - **Video Consultations:** Connect with veterinarians through video calls.
 - **Responsive UI:** A modern, mobile-friendly interface built with Bootstrap.
 
+## Application Screenshots
+
+Here is a glimpse of the unified, glassmorphic UI across the application:
+
+| Homepage | Register |
+| :---: | :---: |
+| ![Homepage](static/images/screenshots/demo_home.png) | ![Register](static/images/screenshots/demo_register.png) |
+
+| Contact Us | Report an Issue |
+| :---: | :---: |
+| ![Contact Us](static/images/screenshots/demo_contact.png) | ![Report an Issue](static/images/screenshots/demo_report.png) |
+
 ## Technology Stack
 
 - **Backend:** Python, Flask, Flask-SQLAlchemy, Flask-Bcrypt, Flask-Cors
@@ -43,6 +55,7 @@ You will also need to create accounts for external services to obtain the necess
    ```
 
 2. **Create and activate a virtual environment:**
+   It is highly recommended to use a virtual environment to manage project dependencies securely without affecting your system Python installation.
    ```bash
    python -m venv myenv
    # On Windows:
@@ -77,10 +90,13 @@ You will also need to create accounts for external services to obtain the necess
    ```
 
 5. **Run the Application:**
+   Ensure your virtual environment is activated, then start the application:
    ```bash
    python app.py
    ```
-   The application will be accessible at `http://localhost:5000/`.
+   *(Note: The database and required tables will be created automatically on the first run.)*
+   
+   The application will be accessible at `http://127.0.0.1:5000/`.
 
 ## Running the Tests
 

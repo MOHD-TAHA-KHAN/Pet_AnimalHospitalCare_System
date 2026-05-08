@@ -52,6 +52,21 @@ class Users(db.Model):
         return f"<User {self.username}>"
 
 
+# Database model for Reports
+class Report(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    age = db.Column(db.String(50))
+    temperature = db.Column(db.String(50))
+    symptoms = db.Column(db.Text)
+    description = db.Column(db.Text)
+    predicted_disease = db.Column(db.String(100))
+    image = db.Column(db.LargeBinary)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self) -> str:
+        return f"<Report {self.id}>"
+
+
 # Function to create the database tables
 def create_db():
     with app.app_context():
@@ -401,8 +416,8 @@ def video_call():
 # ML model
 
 # Load the trained model and label encoder using pickle
-# with open('disease_prediction_model.pkl', 'rb') as model_file:
-#     model = pickle.load(model_file)
+with open('disease_prediction_model.pkl', 'rb') as model_file:
+    model = pickle.load(model_file)
 
 with open('label_encoder.pkl', 'rb') as encoder_file:
     label_encoder = pickle.load(encoder_file)
@@ -451,16 +466,16 @@ def predict():
         disease = label_encoder.inverse_transform([disease_encoded])[0]
 
         # Save the data in the SQLite database
-        # new_report = Report(
-        #     age=age,
-        #     temperature=temperature,
-        #     symptoms=symptoms,
-        #     description=description,
-        #     predicted_disease=disease,
-        #     image=image_data
-        # )
-        # db.session.add(new_report)
-        # db.session.commit()
+        new_report = Report(
+            age=age,
+            temperature=temperature,
+            symptoms=symptoms,
+            description=description,
+            predicted_disease=disease,
+            image=image_data
+        )
+        db.session.add(new_report)
+        db.session.commit()
 
         # Return the result as a JSON response
         return jsonify({'predicted_disease': disease})
@@ -526,6 +541,7 @@ def chat_endpoint():
 otp_store = {}
 
 if __name__ == '__main__':
+    create_db()
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
 
