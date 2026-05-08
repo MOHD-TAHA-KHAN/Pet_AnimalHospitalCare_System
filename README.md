@@ -2,6 +2,8 @@
 
 Welcome to the **Pet_AnimalHospitalCare_System**! This is a comprehensive web application designed to provide the best care for pets and street animals. Our platform helps users diagnose diseases using an AI-assisted model, find nearby hospitals, get medicinal information, consult with veterinarians via video calls, and seek assistance through our intelligent chatbot.
 
+🌍 **Live Demo:** [https://pet-animalhospitalcare-system.onrender.com](https://pet-animalhospitalcare-system.onrender.com)
+
 ## Features
 
 - **User Authentication:** Secure registration and login system with SMS verification and password hashing.
